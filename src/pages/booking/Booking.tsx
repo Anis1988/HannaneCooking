@@ -236,7 +236,7 @@ function Done() {
     downloadFile(`hannane-${c.ref}.ics`, buildIcs({ ref: c.ref, dates, slotId: s.slot, location: where, description: `Réservation ${c.ref}. ${p.f.name}. Prévoir ${eur(p.weekly)} en espèces.` }))
   return (
     <Container className="py-6">
-      <SuccessPanel title="Réservation enregistrée" refId={c.ref} summary={c.summary} subject={`Réservation ${c.ref}`} sent={c.sent}>
+      <SuccessPanel title={c.sent ? "Réservation enregistrée" : "Réservation prête à envoyer"} refId={c.ref} summary={c.summary} subject={`Réservation ${c.ref}`} sent={c.sent}>
         <p className="mt-4 text-mute">
           Merci {s.address.firstName} ! Votre cheffe viendra {s.startDate && <b className="text-white">le {longDate(s.startDate)}</b>}{slot && <> ({slot.range})</>}. Prévoyez <b className="text-white">{eur(p.weekly)} en espèces</b> à chaque venue.
         </p>

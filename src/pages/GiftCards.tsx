@@ -60,7 +60,7 @@ export default function GiftCards() {
   if (done)
     return (
       <Container className="py-6 sm:py-10">
-        <SuccessPanel title="Demande de carte cadeau reçue !" refId={done.ref} summary={done.summary} subject={`Carte cadeau ${done.ref}`} sent={done.sent}>
+        <SuccessPanel title={done.sent ? "Demande de carte cadeau reçue !" : "Demande de carte cadeau prête !"} refId={done.ref} summary={done.summary} subject={`Carte cadeau ${done.ref}`} sent={done.sent}>
           <p className="mt-4 text-mute">Nous vous contactons pendant nos horaires d’ouverture pour organiser le règlement de <b className="text-white">{eur(amount)}</b> en espèces. Dès réception, la carte est envoyée par e-mail.</p>
         </SuccessPanel>
       </Container>

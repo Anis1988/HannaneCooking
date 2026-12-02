@@ -25,7 +25,8 @@ export const mailtoLink = (subject: string, body: string) =>
 export type Submission = { ref: string; kind: string; createdAt: string; summary: string; data: unknown }
 
 /** Enregistre la demande localement et l'envoie au point d'envoi configuré.
- *  Renvoie true si l'envoi en ligne a réussi (ou s'il n'y a pas de point d'envoi). */
+ *  Renvoie true seulement si l'envoi en ligne a réussi : sans point d'envoi, rien n'est parti,
+ *  le client doit encore l'envoyer par WhatsApp ou e-mail. */
 export async function submit(kind: string, ref: string, summary: string, data: unknown): Promise<boolean> {
   const entry: Submission = { ref, kind, createdAt: new Date().toISOString(), summary, data }
   try {
@@ -34,7 +35,7 @@ export async function submit(kind: string, ref: string, summary: string, data: u
   } catch {
     /* stockage indisponible : on continue */
   }
-  if (!SITE.formEndpoint) return true
+  if (!SITE.formEndpoint) return false
   try {
     const res = await fetch(SITE.formEndpoint, {
       method: 'POST',
