@@ -37,8 +37,20 @@ export function countdown(d: Date): string {
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1')
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
 const local = (iso: string, h: number) => `${iso.replace(/-/g, '')}T${String(h).padStart(2, '0')}0000`
-// Les lignes iCalendar sont limitées à 75 caractères : on replie les plus longues.
-const fold = (line: string) => line.match(/.{1,72}/g)!.join('\r\n ')
+// Les lignes iCalendar sont limitées à 75 octets (accents et emoji en comptent plusieurs) : on replie les plus longues.
+const utf8 = new TextEncoder()
+const fold = (line: string) => {
+  const parts: string[] = []
+  let cur = ''
+  let bytes = 0
+  for (const ch of line) {
+    const n = utf8.encode(ch).length
+    if (bytes + n > (parts.length ? 74 : 75)) parts.push(cur), (cur = ''), (bytes = 0)
+    cur += ch
+    bytes += n
+  }
+  return [...parts, cur].join('\r\n ')
+}
 
 /** Fichier .ics avec une entrée par venue de la cheffe (rappel la veille). */
 export function buildIcs(o: { ref: string; dates: string[]; slotId: string; location: string; description: string }) {
