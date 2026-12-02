@@ -233,10 +233,21 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   )
 }
 
+// Titre de l'onglet par page (référencement, partage, historique) ; l'accueil garde celui d'index.html.
+const HOME_TITLE = document.title
+const TITLES: Record<string, string> = {
+  ...Object.fromEntries(MORE.map((m) => [m.to, m.label])),
+  '/reservation': 'Réserver',
+  '/cgv': 'Conditions générales de vente',
+  '/confidentialite': 'Confidentialité',
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    const page = pathname === '/' ? '' : TITLES['/' + pathname.split('/')[1]]
+    document.title = page ? `${page} · ${SITE.name}` : HOME_TITLE
   }, [pathname])
   return null
 }
